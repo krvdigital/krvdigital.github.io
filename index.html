@@ -1,90 +1,667 @@
- 
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>KRV Digital</title>
+<meta name="description" content="KRV Digital - Mobile applications and digital tools for everyday life.">
+<meta name="theme-color" content="#080f1f">
+<title>KRV Digital | Apps & Digital Solutions</title>
+
 <style>
+:root {
+    --bg: #080f1f;
+    --panel: #111d32;
+    --blue: #2563eb;
+    --light: #60a5fa;
+    --text: #f1f5f9;
+    --muted: #94a3b8;
+    --border: #26354d;
+}
+
 * { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
 body {
     margin: 0;
+    background: var(--bg);
+    color: var(--text);
     font-family: Arial, sans-serif;
-    background: #0f172a;
-    color: #ffffff;
+    line-height: 1.7;
 }
+
+a {
+    color: var(--light);
+    text-decoration: none;
+}
+
 header {
-    padding: 80px 20px;
-    text-align: center;
-    background: linear-gradient(135deg, #0f172a, #1d4ed8);
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: rgba(8,15,31,.96);
+    border-bottom: 1px solid var(--border);
 }
-h1 { font-size: 48px; margin: 0; }
-header p { color: #dbeafe; font-size: 18px; }
-main {
-    max-width: 1000px;
+
+.nav {
+    max-width: 1200px;
     margin: auto;
-    padding: 40px 20px;
+    padding: 18px 25px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 15px;
 }
-.card {
-    background: #1e293b;
-    border: 1px solid #334155;
-    padding: 30px;
-    border-radius: 18px;
-    margin-bottom: 25px;
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: white;
+    font-size: 23px;
+    font-weight: bold;
 }
-.tag {
-    color: #93c5fd;
-    font-size: 13px;
-    letter-spacing: 2px;
+
+.logo {
+    background: linear-gradient(135deg,#2563eb,#38bdf8);
+    width: 45px;
+    height: 45px;
+    border-radius: 12px;
+    display: grid;
+    place-items: center;
+    font-size: 16px;
+    font-weight: bold;
+    color: white;
 }
-p { line-height: 1.7; }
-a { color: #93c5fd; }
-footer {
+
+nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 22px;
+}
+
+nav a { color: #cbd5e1; }
+
+nav a:hover { color: white; }
+
+.languages {
+    display: flex;
+    gap: 5px;
+}
+
+.languages button {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    color: var(--muted);
+    padding: 8px 12px;
+    border-radius: 7px;
+    cursor: pointer;
+}
+
+.languages button.active {
+    background: var(--blue);
+    color: white;
+    border-color: var(--blue);
+}
+
+.hero {
+    padding: 110px 25px;
     text-align: center;
-    padding: 30px;
-    color: #94a3b8;
-    border-top: 1px solid #334155;
+    background:
+        radial-gradient(ellipse at top,
+        #183b79 0%, transparent 70%),
+        var(--bg);
+}
+
+.hero h1 {
+    font-size: clamp(38px,6vw,72px);
+    line-height: 1.15;
+    margin: 20px auto;
+    max-width: 900px;
+    letter-spacing: -2px;
+}
+
+.hero h1 span { color: var(--light); }
+
+.hero p {
+    max-width: 680px;
+    margin: 20px auto 35px;
+    color: #b7c7dd;
+    font-size: 19px;
+}
+
+.eyebrow {
+    color: var(--light);
+    text-transform: uppercase;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 3px;
+}
+
+.btn {
+    display: inline-block;
+    padding: 13px 25px;
+    background: var(--blue);
+    color: white;
+    border-radius: 9px;
+    font-weight: bold;
+    transition: .2s;
+}
+
+.btn:hover { background: #1d4ed8; }
+
+.container {
+    max-width: 1120px;
+    margin: auto;
+    padding: 65px 25px;
+}
+
+.section-title {
+    font-size: 34px;
+    margin: 0 0 10px;
+}
+
+.section-desc {
+    color: var(--muted);
+    margin-bottom: 35px;
+}
+
+.app-card {
+    background: linear-gradient(135deg,#142441,#101b2e);
+    border: 1px solid var(--border);
+    border-radius: 24px;
+    padding: 35px;
+}
+
+.app-top {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.app-icon {
+    width: 85px;
+    height: 85px;
+    border-radius: 22px;
+    background: linear-gradient(135deg,#2563eb,#38bdf8);
+    display: grid;
+    place-items: center;
+    font-size: 34px;
+    font-weight: bold;
+    color: white;
+}
+
+.app-top h2 {
+    font-size: 32px;
+    margin: 0;
+}
+
+.app-top p {
+    margin: 0;
+    color: var(--muted);
+}
+
+.status {
+    display: inline-block;
+    background: #172d50;
+    border: 1px solid #315789;
+    color: #93c5fd;
+    border-radius: 20px;
+    padding: 5px 14px;
+    font-size: 12px;
+    margin-top: 15px;
+}
+
+.app-description {
+    font-size: 17px;
+    color: #cbd5e1;
+    margin: 25px 0;
+}
+
+.features {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(210px,1fr));
+    gap: 12px;
+    margin: 25px 0;
+}
+
+.feature {
+    background: #0d182b;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 15px;
+}
+
+.feature strong {
+    color: var(--light);
+    display: block;
+}
+
+.feature small { color: var(--muted); }
+
+.documents {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(180px,1fr));
+    gap: 12px;
+    margin-top: 25px;
+}
+
+.doc-link {
+    display: block;
+    border: 1px solid #365074;
+    background: #17263d;
+    color: white;
+    padding: 15px;
+    border-radius: 9px;
+    text-align: center;
+    transition: .2s;
+}
+
+.doc-link:hover {
+    background: var(--blue);
+    border-color: var(--blue);
+}
+
+.future {
+    margin-top: 25px;
+    border: 1px dashed #334155;
+    border-radius: 18px;
+    padding: 35px;
+    text-align: center;
+    color: var(--muted);
+}
+
+.future h3 {
+    color: #cbd5e1;
+    margin: 0;
+}
+
+.about {
+    background: var(--panel);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+}
+
+.contact {
+    text-align: center;
+}
+
+.contact-email {
+    display: inline-block;
+    padding: 15px 20px;
+    margin-top: 15px;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow-wrap: anywhere;
+}
+
+footer {
+    padding: 35px 20px;
+    text-align: center;
+    border-top: 1px solid var(--border);
+    color: var(--muted);
+    font-size: 13px;
+}
+
+footer a {
+    display: inline-block;
+    margin: 5px 10px;
+}
+
+@media(max-width:700px) {
+    .nav { justify-content: center; }
+    nav { justify-content: center; gap: 15px; }
+    .hero { padding: 65px 20px; }
+    .container { padding: 40px 18px; }
+    .app-card { padding: 22px; }
+    .section-title { font-size: 28px; }
+    .hero h1 { letter-spacing: -1px; }
 }
 </style>
 </head>
+
 <body>
 
 <header>
-    <h1>KRV Digital</h1>
-    <p>Smart applications for everyday life.</p>
+<div class="nav">
+
+<a href="#" class="brand">
+<div class="logo">KRV</div>
+KRV Digital
+</a>
+
+<nav>
+<a href="#apps" data-t="navApps">Our apps</a>
+<a href="#about" data-t="navAbout">About us</a>
+<a href="#contact" data-t="navContact">Contact</a>
+</nav>
+
+<div class="languages">
+<button onclick="setLang('en')" id="btn-en">EN</button>
+<button onclick="setLang('pl')" id="btn-pl">PL</button>
+<button onclick="setLang('ro')" id="btn-ro">RO</button>
+</div>
+
+</div>
 </header>
 
-<main>
-    <h2>Our Applications</h2>
+<section class="hero">
 
-    <div class="card">
-        <span class="tag">COMING SOON</span>
-        <h2>WorkPay</h2>
-        <p>Track your working hours, calculate your
-        earnings, manage annual leave and stay in
-        control of your pay.</p>
-        <p>Available in English, Polish and Romanian.</p>
-    </div>
+<div class="eyebrow">KRV DIGITAL</div>
 
-    <div class="card">
-        <h2>About KRV Digital</h2>
-        <p>We develop practical mobile applications
-        and online tools designed to simplify
-        everyday tasks.</p>
-    </div>
+<h1>
+<span data-t="hero1">Smart apps.</span><br>
+<span data-t="hero2">Simpler everyday life.</span>
+</h1>
 
-    <div class="card">
-        <h2>Contact & Support</h2>
-        <p>For questions, feedback and application
-        support, please contact us:</p>
-        <a href="mailto:kris.mazur1986@gmail.com">
-        kris.mazur1986@gmail.com</a>
-    </div>
-</main>
+<p data-t="heroDesc">
+We create practical mobile applications and digital tools designed to make everyday tasks easier.
+</p>
+
+<a class="btn" href="#apps" data-t="explore">Explore our apps</a>
+
+</section>
+
+<section id="apps" class="container">
+
+<div class="eyebrow" data-t="portfolio">Our portfolio</div>
+
+<h2 class="section-title" data-t="appsTitle">Our applications</h2>
+
+<p class="section-desc" data-t="appsDesc">
+Discover the applications developed by KRV Digital.
+</p>
+
+<article class="app-card">
+
+<div class="app-top">
+<div class="app-icon">WP</div>
+<div>
+<h2>WorkPay</h2>
+<p data-t="appSubtitle">Work, earnings and holiday tracker</p>
+<span class="status" data-t="comingSoon">COMING SOON · ANDROID</span>
+</div>
+</div>
+
+<p class="app-description" data-t="appDesc">
+Take control of your working hours, estimated earnings, overtime and annual leave. Everything in one convenient application.
+</p>
+
+<div class="features">
+
+<div class="feature">
+<strong data-t="f1">Working hours</strong>
+<small data-t="f1d">Record shifts and breaks</small>
+</div>
+
+<div class="feature">
+<strong data-t="f2">Earnings</strong>
+<small data-t="f2d">Track your estimated pay</small>
+</div>
+
+<div class="feature">
+<strong data-t="f3">Overtime</strong>
+<small data-t="f3d">Manage additional hours</small>
+</div>
+
+<div class="feature">
+<strong data-t="f4">Annual leave</strong>
+<small data-t="f4d">Plan and track your holidays</small>
+</div>
+
+<div class="feature">
+<strong data-t="f5">Reports</strong>
+<small data-t="f5d">Review your work records</small>
+</div>
+
+<div class="feature">
+<strong data-t="f6">Multiple languages</strong>
+<small>English · Polski · Română</small>
+</div>
+
+</div>
+
+<h3 data-t="docsTitle">Information and support</h3>
+
+<div class="documents">
+
+<a class="doc-link" href="workpay-privacy.html" data-t="privacy">Privacy Policy</a>
+
+<a class="doc-link" href="workpay-terms.html" data-t="terms">Terms & Conditions</a>
+
+<a class="doc-link" href="workpay-delete-account.html" data-t="deletion">Account & Data Deletion</a>
+
+<a class="doc-link" href="workpay-support.html" data-t="support">Help & Support</a>
+
+</div>
+
+</article>
+
+<div class="future">
+<h3 data-t="futureTitle">More applications coming soon</h3>
+<p data-t="futureDesc">We are working on new digital projects.</p>
+</div>
+
+</section>
+
+<section id="about" class="about">
+
+<div class="container">
+
+<div class="eyebrow">KRV DIGITAL</div>
+
+<h2 class="section-title" data-t="aboutTitle">About us</h2>
+
+<p data-t="aboutDesc">
+KRV Digital is an independent digital development brand based in the United Kingdom. Our goal is to create accessible, useful and easy-to-use applications that help people manage everyday tasks.
+</p>
+
+<p data-t="aboutDesc2">
+We focus on practical functionality, clear design and continuous improvement based on user feedback.
+</p>
+
+</div>
+</section>
+
+<section id="contact" class="container contact">
+
+<h2 class="section-title" data-t="contactTitle">Get in touch</h2>
+
+<p data-t="contactDesc">
+Questions, suggestions or technical support? Contact KRV Digital.
+</p>
+
+<a class="contact-email" href="mailto:kris.mazur1986@gmail.com">
+kris.mazur1986@gmail.com
+</a>
+
+<p>KRV Digital · United Kingdom</p>
+
+</section>
 
 <footer>
-    &copy; 2026 KRV Digital. All rights reserved.
+
+<strong>KRV Digital</strong>
+
+<p>
+<a href="workpay-privacy.html" data-t="privacy">Privacy Policy</a>
+<a href="workpay-terms.html" data-t="terms">Terms & Conditions</a>
+<a href="workpay-delete-account.html" data-t="deletion">Account & Data Deletion</a>
+<a href="workpay-support.html" data-t="support">Help & Support</a>
+</p>
+
+<p>&copy; <span id="year">2026</span> KRV Digital. <span data-t="rights">All rights reserved.</span></p>
+
 </footer>
+
+<script>
+
+const translations = {
+
+en: {
+navApps:"Our apps",
+navAbout:"About us",
+navContact:"Contact",
+hero1:"Smart apps.",
+hero2:"Simpler everyday life.",
+heroDesc:"We create practical mobile applications and digital tools designed to make everyday tasks easier.",
+explore:"Explore our apps",
+portfolio:"Our portfolio",
+appsTitle:"Our applications",
+appsDesc:"Discover the applications developed by KRV Digital.",
+appSubtitle:"Work, earnings and holiday tracker",
+comingSoon:"COMING SOON · ANDROID",
+appDesc:"Take control of your working hours, estimated earnings, overtime and annual leave. Everything in one convenient application.",
+f1:"Working hours",
+f1d:"Record shifts and breaks",
+f2:"Earnings",
+f2d:"Track your estimated pay",
+f3:"Overtime",
+f3d:"Manage additional hours",
+f4:"Annual leave",
+f4d:"Plan and track your holidays",
+f5:"Reports",
+f5d:"Review your work records",
+f6:"Multiple languages",
+docsTitle:"Information and support",
+privacy:"Privacy Policy",
+terms:"Terms & Conditions",
+deletion:"Account & Data Deletion",
+support:"Help & Support",
+futureTitle:"More applications coming soon",
+futureDesc:"We are working on new digital projects.",
+aboutTitle:"About us",
+aboutDesc:"KRV Digital is an independent digital development brand based in the United Kingdom. Our goal is to create accessible, useful and easy-to-use applications that help people manage everyday tasks.",
+aboutDesc2:"We focus on practical functionality, clear design and continuous improvement based on user feedback.",
+contactTitle:"Get in touch",
+contactDesc:"Questions, suggestions or technical support? Contact KRV Digital.",
+rights:"All rights reserved."
+},
+
+pl: {
+navApps:"Nasze aplikacje",
+navAbout:"O nas",
+navContact:"Kontakt",
+hero1:"Inteligentne aplikacje.",
+hero2:"Prostsza codzienność.",
+heroDesc:"Tworzymy praktyczne aplikacje mobilne i narzędzia cyfrowe, które ułatwiają codzienne zadania.",
+explore:"Poznaj nasze aplikacje",
+portfolio:"Nasze projekty",
+appsTitle:"Nasze aplikacje",
+appsDesc:"Poznaj aplikacje tworzone przez KRV Digital.",
+appSubtitle:"Czas pracy, wynagrodzenia i urlopy",
+comingSoon:"JUŻ WKRÓTCE · ANDROID",
+appDesc:"Kontroluj godziny pracy, szacunkowe wynagrodzenie, nadgodziny i urlopy. Wszystko w jednej wygodnej aplikacji.",
+f1:"Godziny pracy",
+f1d:"Zapisuj zmiany i przerwy",
+f2:"Wynagrodzenie",
+f2d:"Kontroluj przewidywaną wypłatę",
+f3:"Nadgodziny",
+f3d:"Zarządzaj dodatkowymi godzinami",
+f4:"Urlopy",
+f4d:"Planuj i kontroluj dni urlopowe",
+f5:"Raporty",
+f5d:"Analizuj historię pracy",
+f6:"Wiele języków",
+docsTitle:"Informacje i pomoc",
+privacy:"Polityka prywatności",
+terms:"Regulamin",
+deletion:"Usuwanie konta i danych",
+support:"Pomoc techniczna",
+futureTitle:"Kolejne aplikacje już wkrótce",
+futureDesc:"Pracujemy nad nowymi projektami cyfrowymi.",
+aboutTitle:"O nas",
+aboutDesc:"KRV Digital to niezależna marka tworząca rozwiązania cyfrowe w Wielkiej Brytanii. Naszym celem jest tworzenie dostępnych, przydatnych i prostych w obsłudze aplikacji ułatwiających codzienne zadania.",
+aboutDesc2:"Stawiamy na praktyczne funkcje, przejrzysty wygląd i ciągłe udoskonalanie aplikacji na podstawie opinii użytkowników.",
+contactTitle:"Skontaktuj się z nami",
+contactDesc:"Pytania, sugestie lub pomoc techniczna? Napisz do KRV Digital.",
+rights:"Wszelkie prawa zastrzeżone."
+},
+
+ro: {
+navApps:"Aplicațiile noastre",
+navAbout:"Despre noi",
+navContact:"Contact",
+hero1:"Aplicații inteligente.",
+hero2:"O viață mai simplă.",
+heroDesc:"Creăm aplicații mobile practice și instrumente digitale pentru a simplifica activitățile zilnice.",
+explore:"Descoperă aplicațiile",
+portfolio:"Portofoliul nostru",
+appsTitle:"Aplicațiile noastre",
+appsDesc:"Descoperă aplicațiile dezvoltate de KRV Digital.",
+appSubtitle:"Evidența muncii, veniturilor și concediilor",
+comingSoon:"ÎN CURÂND · ANDROID",
+appDesc:"Controlează orele de lucru, veniturile estimate, orele suplimentare și concediile. Totul într-o singură aplicație.",
+f1:"Ore de lucru",
+f1d:"Înregistrează turele și pauzele",
+f2:"Venituri",
+f2d:"Urmărește salariul estimat",
+f3:"Ore suplimentare",
+f3d:"Gestionează orele suplimentare",
+f4:"Concedii",
+f4d:"Planifică și urmărește concediile",
+f5:"Rapoarte",
+f5d:"Analizează evidența muncii",
+f6:"Mai multe limbi",
+docsTitle:"Informații și asistență",
+privacy:"Politica de confidențialitate",
+terms:"Termeni și condiții",
+deletion:"Ștergerea contului și a datelor",
+support:"Ajutor și asistență",
+futureTitle:"Mai multe aplicații în curând",
+futureDesc:"Lucrăm la noi proiecte digitale.",
+aboutTitle:"Despre noi",
+aboutDesc:"KRV Digital este un brand independent de dezvoltare digitală din Regatul Unit. Scopul nostru este să creăm aplicații accesibile, utile și ușor de utilizat.",
+aboutDesc2:"Ne concentrăm pe funcționalitate, design clar și îmbunătățire continuă pe baza opiniilor utilizatorilor.",
+contactTitle:"Contactează-ne",
+contactDesc:"Întrebări, sugestii sau asistență tehnică? Contactează KRV Digital.",
+rights:"Toate drepturile rezervate."
+}
+
+};
+
+function setLang(lang) {
+
+if (!translations[lang]) lang = "en";
+
+document.documentElement.lang = lang;
+
+document.querySelectorAll("[data-t]").forEach(el => {
+    const key = el.dataset.t;
+    if (translations[lang][key]) {
+        el.textContent = translations[lang][key];
+    }
+});
+
+document.querySelectorAll(".languages button").forEach(btn => {
+    const active = btn.id === "btn-" + lang;
+    btn.classList.toggle("active", active);
+    btn.setAttribute("aria-pressed", active);
+});
+
+try {
+    localStorage.setItem("krvLanguage",lang);
+} catch(e) {}
+
+}
+
+let initialLanguage = "en";
+
+try {
+    initialLanguage = localStorage.getItem("krvLanguage")
+        || navigator.language.slice(0,2);
+} catch(e) {}
+
+setLang(initialLanguage);
+
+document.getElementById("year").textContent =
+    new Date().getFullYear();
+
+</script>
 
 </body>
 </html>
